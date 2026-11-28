@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sen Hangi Manifest Kızısın?</title>
+<style>
+:root{--bg:#fff6fb;--tx:#1d1326;--card:#ffffffcc;--mut:#6b5c78;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150e1d;--tx:#f6eefc;--card:#ffffff14;--mut:#b9a8c9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150e1d;--tx:#f6eefc;--card:#ffffff14;--mut:#b9a8c9;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .6s,color .6s}
+main{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0}
+.sub{color:var(--mut);margin:0 0 18px}
+.dots{display:flex;gap:8px;justify-content:center;margin:18px 0}
+.dots i{width:18px;height:18px;border-radius:50%}
+button{font:inherit;cursor:pointer}
+.start{width:100%;padding:16px;border:0;border-radius:16px;color:#fff;font-weight:700;font-size:1.05rem;background:linear-gradient(90deg,#8e44ff,#ff4fa3,#ff3b3b,#ffc400,#2ecc71,#2f7bff)}
+.bar{height:8px;border-radius:8px;background:var(--card);overflow:hidden;margin-bottom:6px}
+.bar b{display:block;height:100%;width:0;background:var(--acc);transition:width .4s,background .4s}
+.cnt{font-size:.85rem;color:var(--mut);margin-bottom:10px}
+.q{background:var(--card);border-left:8px solid var(--acc);border-radius:18px;padding:18px;animation:in .35s}
+.q h2{font-size:1.2rem;margin:0 0 14px;line-height:1.35}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:14px;border-radius:14px;border:2px solid var(--acc);background:transparent;color:var(--tx);transition:.15s}
+.opt:active,.opt:hover{background:var(--acc);color:var(--ac2,#fff);transform:scale(1.01)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.res{text-align:center;animation:in .6s}
+.av{width:150px;height:150px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font-size:4.2rem;font-weight:800;border:6px solid currentColor;position:relative;background:#ffffff33}
+.av span{position:absolute;right:-6px;bottom:-4px;font-size:2rem}
+.res h2{font-size:2rem;margin:.2em 0}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;background:#00000026;font-size:.85rem;margin-bottom:10px}
+.quote{font-size:1.25rem;font-weight:700;line-height:1.45;margin:14px 0;font-style:italic}
+.vibe,.fact{background:#00000022;border-radius:14px;padding:12px;margin:10px 0;text-align:left;line-height:1.45}
+.pct{text-align:left;margin:16px 0}
+.pct div{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.9rem}
+.pct em{width:62px;font-style:normal}
+.pct u{flex:1;height:12px;background:#00000026;border-radius:8px;overflow:hidden;text-decoration:none}
+.pct u s{display:block;height:100%;border-radius:8px;text-decoration:none}
+.again{margin-top:8px;padding:13px 22px;border-radius:14px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:700}
+.fl{position:fixed;top:-40px;font-size:1.6rem;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var G=[
+{n:"Hilal Yelekçi",k:"Hilal",c:"#8e44ff",t:"#fff",e:"💜",r:"Lead dancer · Mor",q:"Güç, özgürlük ve ritim: sen kuralları beklemezsin, sahneyi sen kurarsın.",v:"Tavrın: odaklı, disiplinli, ama pistte tamamen özgür. Hedefine kilitlenir, hem ter döker hem parlarsın.",f:"İTÜ Bilgisayar Mühendisliği öğrencisi; en sevdiği renk mor, çünkü gücü ve özgürlüğü simgeliyor."},
+{n:"Lidya Pınar",k:"Lidya",c:"#ff5fae",t:"#fff",e:"🌸",r:"Baş vokalist · Pembe",q:"Sesin odaya girince ışığı açan şeydir; yumuşaklığın senin süper gücün.",v:"Tavrın: zarif, duygusal, işine ciddi bakan bir sahne insanı. Nazik görünürsün ama hedefin çok net.",f:"Piyano ve solfej eğitimi almış, müzikallerde rol almış; pembe en rahat hissettiği renk."},
+{n:"Mina Solak",k:"Mina",c:"#e02424",t:"#fff",e:"❤️‍🔥",r:"Yardımcı vokalist · Kırmızı",q:"Cesaretin ritminle aynı tempoda: tutkulu, sıcak ve asla sönük değil.",v:"Tavrın: kendinden emin, kültür ve sanata meraklı, her ortamın enerjisini yükselten biri.",f:"Salsa gibi Latin danslarında iddialı; Bilgi Üniversitesi Sanat ve Kültür Yönetimi mezunu."},
+{n:"Zeynep Sude Oktay (Zoktay)",k:"Zoktay",c:"#2f7bff",t:"#fff",e:"💙",r:"Hip hop & sokak dansı · Mavi",q:"Mavi bir hikâye gibisin: sakin görünürsün, sahneye çıkınca fırtınaya dönersin.",v:"Tavrın: rahat, doğal, kendi stilini yaşayan; saçını bile kafasına göre değiştirecek kadar özgür.",f:"Hip hop ve sokak stillerinin içinden geliyor; imza uzun mavi saçlarıyla tanındı, mavi onun rengi."},
+{n:"Sueda Uluca",k:"Sueda",c:"#1fb866",t:"#fff",e:"💚",r:"Ana vokalist · Yeşil",q:"Sakin bir ormandaki güçlü ses gibisin: huzur verir ama unutulmazsın.",v:"Tavrın: dingin, dengeli ve içten. Sesin hem yumuşak hem de her şeyi taşıyacak kadar güçlü.",f:"Grubun ana vokalisti; temsil ettiği renk yeşil."},
+{n:"Esin Bahat",k:"Esin",c:"#ffc928",t:"#2a1d00",e:"💛",r:"Main dancer · Sarı",q:"Sade ama cesur: az kelime, çok iz bırakan bir parlaklık.",v:"Tavrın: sakin ama iddialı, stilini sadelikle konuşturan, sahnede aniden herkesi susturan biri.",f:"Doğuş Üniversitesi Psikoloji mezunu; stilini “sade ama cesur” diye tanımlıyor, sarı rengi temsil ediyor."}
+];
+// idx: 0 Hilal,1 Lidya,2 Mina,3 Zoktay,4 Sueda,5 Esin
+var Q=[
+["Cumartesi gecesi için ideal planın hangisi?",[["Dans pistinde sabaha kadar",0],["Piyano başında şarkı söylemek",1],["Salsa gecesi ve canlı müzik",2],["Sokakta rap ve hip hop dinlemek",3]],"#ff4fa3"],
+["Stilini en iyi hangisi anlatır?",[["Sade ama cesur",5],["Tatlı ve zarif",1],["Rahat sokak stili",3],["Doğal ve huzurlu",4]],"#8e44ff"],
+["Grup çalışmasında rolün ne?",[["Planı kuran, odaklanan",0],["Herkesi dinleyip dengeyi bulan",4],["Enerjiyi yükselten",2],["Sakince gözlemleyip doğru anda konuşan",5]],"#ff8a00"],
+["Favori ders ya da ilgi alanın?",[["Bilgisayar ve teknoloji",0],["Edebiyat ve diller",1],["Sanat ve kültür",2],["İnsan psikolojisi",5]],"#1fb866"],
+["Bir renk seçmen gerekse?",[["Mavi: ferah ve doğal",3],["Mor: güçlü ve nadir",0],["Sarı: parlak ve neşeli",5],["Yeşil: dingin ve dengeli",4]],"#2f7bff"],
+["Zor bir günde ne yaparsın?",[["Dans edip stresi atarım",0],["Şarkı söyleyip içimi dökerim",4],["Müziği sonuna kadar açarım",2],["Kulaklık takıp kendi dünyama giderim",3]],"#e02424"],
+["Sahnede seni en çok ne heyecanlandırır?",[["Koreografiyi kusursuz yapmak",5],["Sesimle insanları duygulandırmak",1],["Seyircinin enerjisini görmek",2],["Kendi tarzımı gösterebilmek",3]],"#00b8d9"],
+["Saç rengini değiştirmek için ne kadar cesursun?",[["Hemen, hayat kısa!",3],["Sadece bir kez ve emin olunca",4],["Bence sade bir değişim yeter",5],["Hislerime bakarım",1]],"#c026d3"],
+["En yakın arkadaşın seni nasıl anlatır?",[["Tutkulu ve neşeli",2],["Güçlü ve çalışkan",0],["Naif ve duygusal",1],["Sakin ama içinde fırtına var",3]],"#ffc400"],
+["Şu cümlelerden hangisi sana daha yakın?",[["Özgürlük her şeyden önce gelir",0],["Huzur en büyük güçtür",4],["Sadelik en büyük cesarettir",5],["Hayat bir sahne, hadi yakalım",2]],"#ff5b5b"]
+];
+var app=document.getElementById("app"),i=0,sc=[0,0,0,0,0,0];
+function dots(){return '<div class="dots">'+G.map(function(g){return '<i style="background:'+g.c+'"></i>'}).join("")+'</div>'}
+function home(){
+ document.body.style.background="";document.body.style.color="";
+ document.documentElement.style.setProperty("--acc","#ff4fa3");
+ app.innerHTML='<h1>Sen Hangi Manifest Kızısın? ✨</h1><p class="sub">10 soru, 6 renk. Sonunda ekranın rengi sana uygun Manifest kızına dönüşecek.</p>'+dots()+
+ '<p class="sub">Mor Hilal · Pembe Lidya · Kırmızı Mina · Mavi Zoktay · Yeşil Sueda · Sarı Esin</p><button class="start" id="go">Teste Başla</button>';
+ document.getElementById("go").onclick=function(){i=0;sc=[0,0,0,0,0,0];ask()}
+}
+function ask(){
+ var q=Q[i],a=q[2];
+ document.documentElement.style.setProperty("--acc",a);
+ var o=q[1].slice().sort(function(){return Math.random()-.5});
+ app.innerHTML='<div class="bar"><b style="width:'+(i/10*100)+'%"></b></div><div class="cnt">Soru '+(i+1)+' / 10</div><div class="q"><h2>'+q[0]+'</h2>'+
+ o.map(function(x,j){return '<button class="opt" data-g="'+x[1]+'">'+x[0]+'</button>'}).join("")+'</div>';
+ setTimeout(function(){var b=app.querySelector(".bar b");if(b)b.style.width=((i+1)/10*100)+"%"},30);
+ Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){b.onclick=function(){sc[+b.dataset.g]++;i++;i<10?ask():finish()}});
+}
+function finish(){
+ var m=Math.max.apply(null,sc),w=[];sc.forEach(function(s,k){if(s===m)w.push(k)});
+ var k=w[Math.floor(Math.random()*w.length)],g=G[k];
+ document.body.style.background=g.c;document.body.style.color=g.t;
+ var bars=G.map(function(x,j){var p=Math.round(sc[j]*10);return '<div><em>'+x.k+'</em><u><s style="width:'+p+'%;background:'+(g.t==="#fff"?"#fff":"#2a1d00")+'"></s></u><span>%'+p+'</span></div>'}).join("");
+ app.innerHTML='<div class="res"><div class="tag">Sen bir...</div><div class="av" style="color:'+g.t+'">'+g.k[0]+'<span>'+g.e+'</span></div><h2>'+g.n+'</h2><div class="tag">'+g.r+'</div>'+
+ '<div class="quote">“'+g.q+'”</div><div class="vibe">✨ '+g.v+'</div><div class="fact">📌 '+g.f+'</div><div class="pct">'+bars+'</div><button class="again" id="re">Tekrar Çöz</button></div>';
+ document.getElementById("re").onclick=home;
+ window.scrollTo(0,0);rain(g.e);
+}
+function rain(e){for(var n=0;n<22;n++){var s=document.createElement("div");s.className="fl";s.textContent=e;s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2+Math.random()*3)+"s";s.style.animationDelay=Math.random()+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},6500,s)}}
+home();
+</script>
+</body>
+</html>
